@@ -1,0 +1,61 @@
+/* Tailwind v4 入口:設計代號(顏色、字型)集中在 @theme,要換主題色只改這裡。 */
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1b2b2a;
+  --color-muted: #5d6e6c;
+  --color-canvas: #edf1ef;
+  --color-line: #d3dcd9;
+  --color-brand: #136f63;
+  --color-brand-dark: #0d5249;
+  --color-brand-soft: #e5f2ef;
+  --color-accent: #f2b705;
+  --color-danger: #b3261e;
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+@layer base {
+  body { @apply bg-canvas font-sans leading-relaxed text-ink antialiased; }
+  input, select, textarea { @apply rounded-md border-[1.5px] border-line bg-white px-2.5 py-1.5 text-ink; }
+  input[type="checkbox"], input[type="radio"] { @apply accent-brand; }
+  :focus-visible { @apply outline-[3px] outline-offset-1 outline-accent; }
+  table { @apply w-full border-collapse text-sm; }
+  th, td { @apply border-b border-line px-2.5 py-2 text-left; }
+  th { @apply whitespace-nowrap bg-slate-50; }
+}
+
+
+@layer components {
+  .panel { @apply mb-4 rounded-md border border-line bg-white p-4; }
+  .panel h2 { @apply mb-3 text-lg font-bold; }
+  .row { @apply flex flex-wrap items-center gap-2.5; }
+  .chips { @apply flex flex-wrap gap-2; }
+  .chip {
+    @apply cursor-pointer rounded-full border-[1.5px] border-line bg-white px-4 py-1.5 text-ink hover:border-brand;
+    &.on { @apply border-brand bg-brand text-white; }
+  }
+  .btn {
+    @apply cursor-pointer rounded-md bg-brand px-4 py-2 font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-slate-300;
+    &.ghost { @apply border-[1.5px] border-brand bg-transparent text-brand hover:bg-brand-soft; }
+    &.danger { @apply border-[1.5px] border-danger bg-transparent text-danger hover:bg-red-50; }
+    &.sm { @apply px-2.5 py-0.5 text-sm; }
+  }
+  .msg {
+    @apply mb-3.5 rounded-md px-3.5 py-2.5;
+    &.ok { @apply bg-emerald-50 text-emerald-900; }
+    &.err { @apply bg-red-50 text-red-900; }
+  }
+  .muted { @apply text-muted; }
+  .tag {
+    @apply inline-block rounded bg-accent px-2 text-xs text-yellow-950;
+    &.on { @apply bg-emerald-100 text-emerald-900; }
+    &.off { @apply bg-red-100 text-red-900; }
+  }
+
+  /* QR code 登入卡 */
+  .qr-overlay { @apply fixed inset-0 z-50 flex items-start justify-center overflow-auto bg-black/60 p-6; }
+  .qr-box { @apply w-full max-w-4xl rounded-lg bg-white p-4; }
+  .qr-sheet { @apply grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3; }
+  .qr-card { @apply break-inside-avoid rounded-md border-[1.5px] border-dashed border-line p-2.5 text-center; }
+  .qr-card img { @apply mx-auto w-full max-w-[200px]; }
+}
